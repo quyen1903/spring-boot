@@ -5,9 +5,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/ecommerce
     username: postgres
     password: postgres
-    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: org.postgresql.Driver
   jpa:
-    database: mysql
+    database: postgresql
     show-sql: true
     hibernate:
       ddl-auto: update
