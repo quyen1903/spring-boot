@@ -1,15 +1,25 @@
 package com.itechwx.shopee.ecommerce_domain.product.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.itechwx.shopee.ecommerce_domain.common.model.BaseEntity;
+import com.itechwx.shopee.ecommerce_domain.common.model.ShopBusiness;
+import com.itechwx.shopee.ecommerce_domain.comment.model.Comment;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
-public class Spu {
-    @Id
-    private String Id = UUID.randomUUID().toString();
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "spu")
+public class Spu extends BaseEntity {
 
-    @Column(length = 100, unique = true, nullable = false)
+    @Column(length = 100, nullable = false)
     private String name;
 
     @Column(length = 200)
@@ -18,10 +28,13 @@ public class Spu {
     @Column(name = "brand_id", nullable = false)
     private String brandId;
 
+    @Column(name = "category_id", nullable = false)
+    private String categoryId;
+
     @ElementCollection
     @CollectionTable(name = "spu_images", joinColumns = @JoinColumn(name = "spu_id"))
     @Column(name = "image_url", length = 1000)
-    private List<String> images;
+    private List<String> images = new ArrayList<>();
 
     @Column(name = "after_sales_service", length = 50)
     private String afterSalesService;
@@ -40,30 +53,25 @@ public class Spu {
     @Column(name = "shop_business_id", nullable = false)
     private String shopBusinessId;
 
-    @Column(name = "is_active")
-    private Boolean isActive = true;
-
-    @Column(name = "created_at")
-    private Long createdAt = System.currentTimeMillis();
-
-    @Column(name = "updated_at")
-    private Long updatedAt = System.currentTimeMillis();
-
-    // Relationships
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "brand_id", insertable = false, updatable = false)
     private Brand brand;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", insertable = false, updatable = false)
     private Category category;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "spu", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Sku> skus;
+    private List<Sku> skus = new ArrayList<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "spu", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Comment> comments;
+    private List<Comment> comments = new ArrayList<>();
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "shop_business_id", insertable = false, updatable = false)
     private ShopBusiness shopBusiness;

@@ -1,0 +1,56 @@
+package com.itechwx.shopee.ecommerce_domain.common.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.MapsId;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "account_profiles")
+public class AccountProfile {
+
+    @Id
+    @Column(name = "account_id")
+    private String accountId;
+
+    @JsonIgnore
+    @OneToOne(fetch = FetchType.LAZY)
+    @MapsId
+    @JoinColumn(name = "account_id")
+    private Account account;
+
+    @Column(nullable = false)
+    private String name;
+
+    private String avatar;
+
+    @Column(unique = true)
+    private String phone;
+
+    private String address;
+    private String timezone;
+    private String language = "en";
+
+    @Column(name = "created_at", nullable = false)
+    private Long createdAt = System.currentTimeMillis();
+
+    @Column(name = "updated_at", nullable = false)
+    private Long updatedAt = System.currentTimeMillis();
+
+    @PreUpdate
+    void preUpdate() {
+        updatedAt = System.currentTimeMillis();
+    }
+}

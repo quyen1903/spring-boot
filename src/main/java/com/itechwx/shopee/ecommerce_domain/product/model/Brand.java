@@ -1,33 +1,36 @@
 package com.itechwx.shopee.ecommerce_domain.product.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.itechwx.shopee.ecommerce_domain.common.model.BaseEntity;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Brand {
-    @Id
-    private String id = UUID.randomUUID().toString();
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "brands")
+public class Brand extends BaseEntity {
 
-    @Column(name = "name", length = 50)
+    @Column(name = "name", length = 100, unique = true, nullable = false)
     private String name;
 
-    @Column(name = "image", length = 100)
+    @Column(name = "image", length = 1000)
     private String image = "";
 
-    @Column(name = "initial")
+    @Column(name = "initial", length = 1)
     private String initial = "";
 
     @Column(name = "sort")
     private Integer sort = 10;
 
-    @Column(name = "is_active", nullable = false)
-    private Boolean isActive = true;
-
-    @Column(name = "created_at", nullable = false)
-    private Long createdAt = System.currentTimeMillis();
-
-    @Column(name = "updated_at", nullable = false)
-    private Long updatedAt = System.currentTimeMillis();
+    @JsonIgnore
+    @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY)
+    private List<Spu> spu = new ArrayList<>();
 
 }

@@ -1,6 +1,9 @@
 spring:
   application:
     name: shopee
+  threads:
+    virtual:
+      enabled: true
   datasource:
     url: jdbc:postgresql://localhost:5432/ecommerce
     username: postgres
